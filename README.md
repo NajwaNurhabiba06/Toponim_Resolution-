@@ -83,3 +83,8 @@ Code, notebooks, and saved evaluation outputs for an end-to-end geolocation reso
 │   ├── error_analysis_summary.csv               # Gold-standard sequential error breakdown
 │   └── geographic_preprocessing_report.xlsx     # Kemendagri hierarchy & ambiguity audit (3 sheets)
 └── README.md
+
+## Setup & Reproduction
+```bash
+git clone [https://github.com/NajwaNurhabiba06/Toponim_Resolution.git](https://github.com/NajwaNurhabiba06/Toponim_Resolution.git)
+cd Toponim_Resolution
