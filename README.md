@@ -1,5 +1,4 @@
-# End-to-End Geolocation Resolution for Indonesian Disaster Tweets Using IndoBERTweet NER, Administrative Gazetteer Retrieval, and Local LLM Disambiguation
-
+# Toponym Resolution in Indonesian Crisis Tweets Using IndoBERTweet and Retrieval-Augmented Generation with an Ambiguity Score
 Code, notebooks, and saved evaluation outputs for an end-to-end geolocation resolution pipeline that extracts, retrieves, and disambiguates village-level locations (`desa`/`kelurahan`) from Indonesian disaster-related tweets against the official Kemendagri administrative reference table.
 
 ## Research Objectives
