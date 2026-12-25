@@ -83,8 +83,41 @@ Code, notebooks, and saved evaluation outputs for an end-to-end geolocation reso
 │   ├── error_analysis_summary.csv               # Gold-standard sequential error breakdown
 │   └── geographic_preprocessing_report.xlsx     # Kemendagri hierarchy & ambiguity audit (3 sheets)
 └── README.md
+```
 
 ## Setup & Reproduction
 ```bash
-git clone [https://github.com/NajwaNurhabiba06/Toponim_Resolution.git](https://github.com/NajwaNurhabiba06/Toponim_Resolution.git)
+git clone https://github.com/NajwaNurhabiba06/Toponim_Resolution.git
 cd Toponim_Resolution
+```
+
+**Environment:** Google Colab (GPU runtime recommended for `IndoBERTweet` and `Qwen2.5-3B-Instruct` inference).
+
+1. Open `notebooks/pipeline_ner_retrieval_llm.ipynb` in Google Colab.
+2. Mount or upload the tweet dataset and Kemendagri administrative reference table to your working directory.
+3. Run all cells sequentially to reproduce NER predictions, retrieval/filtering, `A(m)` gating, local LLM disambiguation, baseline comparisons, and error analysis.
+4. All exported tables, JSON details, and Excel audits are saved automatically to `/content/outputs/`.
+
+## Output File Navigation
+| Question | File |
+|---|---|
+| NER predictions vs. gold spans | `outputs/ner_predictions_test_seed42.csv` |
+| Final `resolution_status` per mention | `outputs/location_resolution_results_test.csv` |
+| Retrieved candidates & raw LLM JSON | `outputs/candidate_retrieval_details_test.json` |
+| Sequential error analysis summary | `outputs/error_analysis_summary.csv` |
+| Kemendagri duplicate & ambiguity report | `outputs/geographic_preprocessing_report.xlsx` |
+
+## Limitations & Reproducibility Notes
+- **Small gold-standard sample size:** The resolvable gold-standard subset contains **62 cases**, so each single case shifts exact-match accuracy by approximately **1.61 percentage points**.
+- **Upstream NER recall:** Entity recognition errors (**10 cases; 16.13%**) remain the largest single bottleneck, particularly on dense multi-location tweets.
+- **Zero-shot 3B LLM capacity:** Disambiguation uses `Qwen2.5-3B-Instruct` in a zero-shot setup without *few-shot prompting* or rule-based tie-breaking when `PLOC` cues are absent.
+- **Informal social-media names:** Non-standard or sub-village mentions (e.g., *kampung beting*) absent from the official Kemendagri table result in `no_name_match` failures.
+- **Non-determinism:** GPU inference for both NER and local LLM decoding can introduce minor variations across hardware environments.
+
+## License & Data Usage
+Original code and documentation are released for academic research purposes. Pretrained models (`IndoBERTweet`, `Qwen2.5-3B-Instruct`) and external datasets remain subject to their respective original licenses and terms of use.
+
+## Authors
+Sevi Diah Raniri, Najwa Nurhabiba, Annaura Rayyana Azis, Aurellia Saltsa Billah  
+Department of Statistics, Faculty of Science and Data Analytics (FSAD)  
+Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia
